@@ -1,29 +1,11 @@
 import { latest } from '@edition/release';
 
 const $ = (id: string) => document.getElementById(id)!;
-const download = $('download') as HTMLAnchorElement;
 const version = $('version') as HTMLAnchorElement;
 
 async function resolveRelease() {
   try {
     const release = await latest();
-    if (release?.recheck && release.href) {
-      // A tab can stay open across releases. Never start a stale installer.
-      download.onclick = async (event) => {
-        event.preventDefault();
-        if (download.hasAttribute('aria-busy')) return;
-        download.setAttribute('aria-busy', 'true');
-        try {
-          const fresh = await latest();
-          if (fresh?.version) version.textContent = fresh.version;
-          location.assign(fresh?.href || version.href);
-        } catch {
-          location.assign(version.href);
-        } finally {
-          download.removeAttribute('aria-busy');
-        }
-      };
-    } else if (release?.href) download.href = release.href;
     if (release?.version) version.textContent = release.version;
   } catch {
     // Keep the edition-specific releases page as a fallback.
