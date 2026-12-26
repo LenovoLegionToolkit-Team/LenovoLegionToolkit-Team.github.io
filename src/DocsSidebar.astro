@@ -1,0 +1,15 @@
+---
+import config from 'virtual:starlight/user-config';
+import MobileMenuFooter from 'virtual:starlight/components/MobileMenuFooter';
+import Search from 'virtual:starlight/components/Search';
+import SidebarPersister from '@astrojs/starlight/components/SidebarPersister.astro';
+import SidebarSublist from '@astrojs/starlight/components/SidebarSublist.astro';
+
+const { sidebar } = Astro.locals.starlightRoute;
+const shouldRenderSearch =
+  config.pagefind || config.components.Search !== '@astrojs/starlight/components/Search.astro';
+---
+
+{shouldRenderSearch && <div class="docs-sidebar-search print:hidden"><Search /></div>}
+<SidebarPersister><SidebarSublist sublist={sidebar} /></SidebarPersister>
+<div class="md:sl-hidden"><MobileMenuFooter /></div>

@@ -1,0 +1,22 @@
+---
+import SiteHeader from './SiteHeader.astro';
+import content from '@edition/pages.json';
+import { base, locales } from './site.mjs';
+import en from './i18n/en.json';
+import hans from './i18n/zh-hans.json';
+import hant from './i18n/zh-hant.json';
+
+const key = Astro.locals.starlightRoute.locale || content.defaultLanguage;
+const t = { ...{ en, 'zh-hans': hans, 'zh-hant': hant }[key], ...content.translations[key] };
+const brand = t.brand || content.brand;
+
+// Preserve the current doc page path when switching languages from the unified header.
+const currentBase = base(key);
+const suffix = Astro.url.pathname.startsWith(currentBase)
+  ? Astro.url.pathname.slice(currentBase.length)
+  : 'docs/';
+const languageUrls = Object.fromEntries(
+  Object.keys(locales).map(id => [id, base(id) + suffix])
+);
+---
+<SiteHeader locale={key} t={t} brand={brand} languageUrls={languageUrls} embedded />

@@ -2,29 +2,49 @@
 import { ArrowUpRight, Check, ChevronDown, Globe, Menu, Moon, Sun } from '@lucide/astro';
 import { base, downloadsPath, homePath, locales, repo } from './site.mjs';
 import content from '@edition/pages.json';
+import './styles/header.css';
 
-const { locale, t, brand, downloads = false } = Astro.props;
+const { locale, t, brand, downloads = false, wiki = false, languageUrls, embedded = false } = Astro.props;
 const home = (key: string) => homePath(key, content.defaultLanguage);
 const docs = base(locale) + 'docs/';
-const nav = [[downloads ? home(locale) + '#features' : '#features', t.features], [docs, t.docs], [docs+'faq/', t.faq], [docs+'troubleshooting/', t.help]];
-nav.splice(1, 0, ...content.navigation.map(item => [item.label === 'downloads' ? downloadsPath(locale, content) : item.url, t[item.label]]));
+const path = Astro.url.pathname.endsWith('/') ? Astro.url.pathname : Astro.url.pathname + '/';
+const isFaq = path === docs + 'faq/';
+const isHelp = path === docs + 'troubleshooting/';
+const isDocs = path.startsWith(docs) && !isFaq && !isHelp;
+
+const nav = [
+  [downloads || wiki || embedded ? home(locale) + '#features' : '#features', t.features, false],
+  ...content.navigation.map(item => [
+    item.label === 'downloads' ? downloadsPath(locale, content) : item.url,
+    t[item.label],
+    downloads && item.label === 'downloads',
+  ]),
+  [docs, t.docs, isDocs],
+  [docs + 'faq/', t.faq, isFaq],
+  [docs + 'troubleshooting/', t.help, isHelp],
+];
+
+const langHref = (id: string) => {
+  if (languageUrls?.[id]) return languageUrls[id];
+  return downloads ? downloadsPath(id, content) : home(id);
+};
 ---
-  <header>
-    <div class="wrap bar">
-      <a href={home(locale)} class="brand"><img src="/assets/logo.png" alt="" />{brand}</a>
-      <nav id="nav">{nav.map(([url, label]) => <a href={url} aria-current={downloads && url === downloadsPath(locale, content) ? 'page' : undefined}>{label}</a>)}</nav>
-      <div class="tools">
-        <details class="language">
-          <summary aria-label={t.language}><Globe size={18}/><span>{locales[locale].label}</span><ChevronDown size={14}/></summary>
-          <div>{Object.entries(locales).map(([id, item]) => <a lang={item.lang} href={downloads ? downloadsPath(id, content) : home(id)}>{item.label}{id === locale && <Check size={16}/>}</a>)}</div>
-        </details>
-        <button id="theme" aria-label={t.theme} title={t.theme}><Sun size={20}/><Moon size={20}/></button>
-        <a class="github" aria-label="GitHub" href={repo}>
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .6a11.7 11.7 0 0 0-3.7 22.8c.58.1.8-.25.8-.56v-2.16c-3.26.71-3.94-1.38-3.94-1.38-.54-1.35-1.31-1.71-1.31-1.71-1.06-.73.08-.72.08-.72 1.17.08 1.79 1.2 1.79 1.2 1.04 1.8 2.74 1.28 3.41.98.1-.76.41-1.28.75-1.57-2.6-.3-5.34-1.3-5.34-5.8 0-1.28.46-2.32 1.21-3.14-.12-.29-.52-1.48.12-3.1 0 0 .98-.32 3.22 1.2a11.2 11.2 0 0 1 5.86 0c2.23-1.52 3.21-1.2 3.21-1.2.64 1.62.24 2.81.12 3.1.76.82 1.21 1.86 1.21 3.14 0 4.51-2.74 5.5-5.35 5.79.42.36.8 1.08.8 2.17v3.2c0 .31.21.67.81.56A11.7 11.7 0 0 0 12 .6Z"/></svg>
-          GitHub <ArrowUpRight size={15}/>
-        </a>
-        <button id="menu" aria-controls="nav" aria-expanded="false" aria-label={t.menu}><Menu size={22}/></button>
-      </div>
+<header class="site-header" data-embedded={embedded ? 'true' : undefined}>
+  <div class="site-bar-wrap site-bar">
+    <a href={home(locale)} class="site-brand brand"><img src="/assets/logo.png" alt="" />{brand}</a>
+    <nav id="nav" class="site-nav">{nav.map(([url, label, active]) => <a href={url} aria-current={active ? 'page' : undefined}>{label}</a>)}</nav>
+    <div class="site-tools tools">
+      <details class="language">
+        <summary aria-label={t.language}><Globe size={18}/><span>{locales[locale].label}</span><ChevronDown size={14}/></summary>
+        <div>{Object.entries(locales).map(([id, item]) => <a lang={item.lang} href={langHref(id)}>{item.label}{id === locale && <Check size={16}/>}</a>)}</div>
+      </details>
+      <button id="theme" aria-label={t.theme} title={t.theme}><Sun size={20}/><Moon size={20}/></button>
+      <a class="site-github github" aria-label="GitHub" href={repo}>
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .6a11.7 11.7 0 0 0-3.7 22.8c.58.1.8-.25.8-.56v-2.16c-3.26.71-3.94-1.38-3.94-1.38-.54-1.35-1.31-1.71-1.31-1.71-1.06-.73.08-.72.08-.72 1.17.08 1.79 1.2 1.79 1.2 1.04 1.8 2.74 1.28 3.41.98.1-.76.41-1.28.75-1.57-2.6-.3-5.34-1.3-5.34-5.8 0-1.28.46-2.32 1.21-3.14-.12-.29-.52-1.48.12-3.1 0 0 .98-.32 3.22 1.2a11.2 11.2 0 0 1 5.86 0c2.23-1.52 3.21-1.2 3.21-1.2.64 1.62.24 2.81.12 3.1.76.82 1.21 1.86 1.21 3.14 0 4.51-2.74 5.5-5.35 5.79.42.36.8 1.08.8 2.17v3.2c0 .31.21.67.81.56A11.7 11.7 0 0 0 12 .6Z"/></svg>
+        GitHub <ArrowUpRight size={15}/>
+      </a>
+      <button id="menu" aria-controls="nav" aria-expanded="false" aria-label={t.menu}><Menu size={22}/></button>
     </div>
-  </header>
+  </div>
+</header>
 <script src="./navigation.ts"></script>

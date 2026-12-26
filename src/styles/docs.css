@@ -9,14 +9,43 @@
   --sl-color-bg-nav: var(--hero);
   --sl-color-bg-sidebar: var(--hero);
   --sl-content-width: 49rem;
+  --sl-nav-height: 76px;
+}
+@media (max-width: 1030px) {
+  :root {
+    --sl-nav-height: 65px;
+  }
 }
 :root[data-theme='light'] {
   --sl-color-accent-low: #ffe3e6;
   --sl-color-accent: #cd1330;
   --sl-color-accent-high: #a00b23;
   --sl-color-bg: white;
-  --sl-color-bg-nav: #fafafb;
-  --sl-color-bg-sidebar: #fafafb;
+  --sl-color-bg-nav: #f9f9fa;
+  --sl-color-bg-sidebar: #f9f9fa;
+}
+header.header {
+  padding: 0 !important;
+  border-bottom: 1px solid var(--line);
+  background: var(--hero);
+}
+.docs-sidebar-search {
+  margin-top: 0.25rem;
+  margin-bottom: 1.15rem;
+}
+.docs-sidebar-search site-search button[data-open-modal] {
+  width: 100%;
+  max-width: none;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  height: 2.35rem;
+  padding-inline: 0.75rem;
+  color: var(--sub);
+}
+.docs-sidebar-search site-search button[data-open-modal]:hover {
+  border-color: var(--sub);
+  color: var(--fg);
 }
 .site-title { color: var(--sl-color-white); letter-spacing: -.04em; gap: .6rem; font-size: 1.18rem; }
 .site-title img { height: 2rem; }

@@ -2,7 +2,7 @@ import { resolve } from 'node:path';
 import { defineConfig } from 'astro/config';
 import { unified } from '@astrojs/markdown-remark';
 import starlight from '@astrojs/starlight';
-import { cpSync, mkdirSync, readFileSync } from 'node:fs';
+import { cpSync, mkdirSync, readFileSync, rmSync } from 'node:fs';
 import { locales, repo } from './src/site.mjs';
 
 const edition = process.env.PUBLIC_EDITION || 'global';
@@ -10,6 +10,7 @@ if (!['global', 'chinese'].includes(edition)) throw new Error('Unknown website e
 const chinese = edition === 'chinese';
 const content = JSON.parse(readFileSync('./src/editions/' + edition + '/pages.json', 'utf8'));
 const publicDir = chinese ? '.astro/public-cn' : '.astro/public';
+rmSync(publicDir, { recursive: true, force: true });
 mkdirSync(publicDir, { recursive: true });
 if (chinese) {
   const icons = 'node_modules/bootstrap-icons/';
@@ -21,8 +22,8 @@ if (chinese) {
   cpSync(font + 'LICENSE', publicDir + '/shared/inter-license.txt');
 }
 
-// Serve the existing screenshots and keep /wiki/#… reference links intact.
-for (const entry of ['assets', 'wiki', 'style.css', 'shared']) {
+// Serve the existing screenshots and shared design tokens.
+for (const entry of ['assets', 'shared']) {
   cpSync(entry, publicDir + '/' + entry, { recursive: true });
 }
 
@@ -66,7 +67,11 @@ export default defineConfig({
     starlight({
       title: 'Lenovo Legion Toolkit',
       logo: { src: './assets/logo.png' },
-      components: { SiteTitle: './src/SiteTitle.astro' },
+      components: {
+        SiteTitle: './src/SiteTitle.astro',
+        Header: './src/DocsHeader.astro',
+        Sidebar: './src/DocsSidebar.astro',
+      },
       favicon: '/assets/logo.png',
       defaultLocale: content.defaultLanguage,
       locales,

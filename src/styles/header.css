@@ -1,0 +1,259 @@
+/* Shared top navigation bar for Home, Downloads, Wiki, and Starlight Docs */
+:root {
+  --site-width: 1260px;
+}
+
+.site-header {
+  position: sticky;
+  z-index: 20;
+  top: 0;
+  background: var(--hero);
+  border-bottom: 1px solid var(--line);
+  font-family: 'Inter Variable', 'Segoe UI', 'Microsoft YaHei UI', system-ui, sans-serif;
+  color: var(--fg);
+}
+
+.site-header[data-embedded='true'] {
+  position: static;
+  border-bottom: 0;
+  height: 100%;
+  width: 100%;
+}
+
+.site-header[data-embedded='true'] .site-bar {
+  height: 100%;
+}
+
+@media (max-width: 50rem) {
+  .site-header[data-embedded='true'] #menu {
+    display: none;
+  }
+  .site-header[data-embedded='true'] .site-bar-wrap {
+    width: 100%;
+    padding-inline: 1rem 4.2rem;
+  }
+}
+
+.site-header * {
+  box-sizing: border-box;
+}
+
+.site-header a,
+.site-header button,
+.site-header summary {
+  text-decoration: none;
+  color: inherit;
+  cursor: pointer;
+  transition: color 0.15s, background-color 0.15s, border-color 0.15s;
+}
+
+.site-header button {
+  background: none;
+  border: 0;
+  padding: 0;
+  font: inherit;
+  display: inline-grid;
+  place-items: center;
+}
+
+.site-header summary {
+  display: flex;
+  align-items: center;
+  list-style: none;
+}
+
+.site-header summary::-webkit-details-marker {
+  display: none;
+}
+
+.site-header svg {
+  flex: none;
+}
+
+.site-header .site-bar-wrap {
+  width: 100%;
+  padding-inline: 1.25rem 1.5rem;
+}
+
+.site-header .site-bar,
+.site-header .site-nav,
+.site-header .site-tools,
+.site-header .site-brand,
+.site-header .site-github {
+  display: flex;
+  align-items: center;
+}
+
+.site-header .site-bar {
+  justify-content: space-between;
+  height: 76px;
+  gap: 26px;
+}
+
+.site-header .site-brand {
+  gap: 11px;
+  font-size: 20px;
+  letter-spacing: -0.75px;
+  font-weight: 710;
+  white-space: nowrap;
+  color: var(--fg);
+}
+
+.site-header .site-brand img {
+  width: 34px;
+  height: auto;
+  display: block;
+}
+
+.site-header .site-nav {
+  gap: clamp(20px, 2.5vw, 42px);
+}
+
+.site-header .site-nav,
+.site-header .site-tools {
+  font-size: 14px;
+  font-weight: 530;
+  color: var(--muted);
+}
+
+.site-header .site-nav a[aria-current='page'] {
+  color: var(--accent);
+}
+
+.site-header .site-tools {
+  gap: 20px;
+}
+
+.site-header .site-tools > button {
+  width: 28px;
+  height: 40px;
+}
+
+.site-header .language {
+  position: relative;
+}
+
+.site-header .language summary {
+  gap: 8px;
+  height: 40px;
+  white-space: nowrap;
+}
+
+.site-header .language div {
+  position: absolute;
+  top: 50px;
+  right: 0;
+  width: 165px;
+  border-radius: 10px;
+  padding: 6px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  box-shadow: 0 12px 32px #0003;
+}
+
+.site-header .language a {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 9px 12px;
+  border-radius: 6px;
+  color: var(--fg);
+}
+
+.site-header .language a:hover {
+  background: var(--lift);
+}
+
+.site-header .site-github {
+  gap: 8px;
+  color: var(--fg);
+  padding-left: 22px;
+  border-left: 1px solid var(--line);
+  white-space: nowrap;
+}
+
+.site-header .site-nav a:hover,
+.site-header .site-tools button:hover,
+.site-header .site-tools summary:hover {
+  color: var(--fg);
+}
+
+.site-header .site-github:hover {
+  color: var(--accent);
+}
+
+.site-header #menu {
+  display: none;
+}
+
+:root[data-theme='dark'] .site-header #theme svg:last-child,
+:root[data-theme='light'] .site-header #theme svg:first-child {
+  display: none;
+}
+
+@media (max-width: 1260px) {
+  .site-header .site-tools {
+    gap: 13px;
+  }
+}
+
+@media (max-width: 1080px) {
+  .site-header .site-github {
+    font-size: 0;
+    gap: 0;
+    padding-left: 16px;
+  }
+  .site-header .site-github svg:last-child {
+    display: none;
+  }
+}
+
+@media (max-width: 1030px) {
+  .site-header .site-bar {
+    height: 65px;
+    gap: 10px;
+  }
+  .site-header #menu {
+    display: grid;
+  }
+  .site-header .site-nav {
+    display: none;
+    position: absolute;
+    top: 100%;
+    right: 0;
+    left: 0;
+    background: var(--hero);
+    padding: 12px 5% 24px;
+    border-bottom: 1px solid var(--line);
+  }
+  .site-header .site-nav.open {
+    display: grid;
+    gap: 0;
+  }
+  .site-header .site-nav a {
+    padding: 12px 0;
+  }
+}
+
+@media (max-width: 700px) {
+  .site-header .site-bar-wrap {
+    padding-inline: 1rem;
+  }
+  .site-header .site-brand {
+    font-size: 17px;
+    gap: 8px;
+  }
+  .site-header .site-brand img {
+    width: 28px;
+  }
+  .site-header .site-tools {
+    gap: 10px;
+  }
+  .site-header .language summary span,
+  .site-header .site-github {
+    display: none;
+  }
+  .site-header .language summary {
+    gap: 3px;
+  }
+}

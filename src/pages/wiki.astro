@@ -1,43 +1,35 @@
-<!DOCTYPE html>
-<html lang="en">
+---
+import { ListFilter } from '@lucide/astro';
+import content from '@edition/pages.json';
+import { repo } from '../site.mjs';
+import SiteHeader from '../SiteHeader.astro';
+import ThemeInit from '../ThemeInit.astro';
+import en from '../i18n/en.json';
+import '@fontsource-variable/inter/index.css';
+import '../styles/home.css';
+import '../styles/wiki.css';
+---
+<!doctype html>
+<html lang="en" data-theme="dark">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Documentation - Lenovo Legion Toolkit</title>
-  <meta name="description" content="Technical documentation, hardware configuration guides, and troubleshooting for Lenovo Legion Toolkit.">
-  <link rel="icon" type="image/png" href="../assets/logo.png">
-  <link rel="stylesheet" href="../style.css">
-  <link rel="stylesheet" href="wiki.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Wiki Reference · {content.title}</title>
+  <meta name="description" content="Technical reference, startup arguments, CLI commands, and repository documentation for Lenovo Legion Toolkit." />
+  <link rel="icon" href="/assets/logo.png" />
+  <link rel="stylesheet" href="/shared/tokens.css" />
+  <link rel="canonical" href={new URL('/wiki/', Astro.site)} />
+  <ThemeInit />
 </head>
-<body class="wiki-body">
-
-  <!-- Header -->
-  <header class="wiki-header">
-    <div class="wiki-header-container">
-      <div class="wiki-brand-group">
-        <button class="sidebar-toggle-btn" id="sidebarToggle" aria-label="Toggle navigation sidebar" aria-expanded="false" aria-controls="wikiSidebar">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <line x1="3" y1="12" x2="21" y2="12"></line>
-            <line x1="3" y1="6" x2="21" y2="6"></line>
-            <line x1="3" y1="18" x2="21" y2="18"></line>
-          </svg>
-        </button>
-        <a href="../" class="brand">
-          <img src="../assets/logo.png" alt="Logo">
-          <span>Legion <span class="accent">Toolkit</span></span>
-        </a>
-        <span class="wiki-badge">Documentation</span>
-      </div>
-
-      <nav class="wiki-nav-links">
-        <a href="../">Home</a>
-        <a href="../#support">Support</a>
-        <a href="https://discord.gg/TB3ER8ZVdt" target="_blank" rel="noopener">Discord</a>
-        <a href="https://github.com/LenovoLegionToolkit-Team/LenovoLegionToolkit" target="_blank" rel="noopener">GitHub</a>
-      </nav>
-    </div>
-  </header>
-
+<body>
+  <SiteHeader locale="en" t={en} brand={content.brand} wiki />
+  <div class="wiki-sidebar-bar">
+    <button id="sidebarToggle" type="button" aria-label="Toggle navigation sidebar" aria-expanded="false" aria-controls="wikiSidebar">
+      <ListFilter size={16} />
+      Sections
+    </button>
+  </div>
+  <main>
   <div class="wiki-container">
     
     <!-- Sidebar Navigation -->
@@ -106,7 +98,7 @@
     <article class="wiki-content">
       
       <div class="breadcrumb">
-        <a href="../">Home</a>
+        <a href="/">Home</a>
         <span>/</span>
         <span>Documentation</span>
       </div>
@@ -789,17 +781,13 @@ llt quickAction "My Quick Action"</code>
     </article>
 
   </div>
-
-  <!-- Footer -->
-  <footer class="site-footer">
-    <div class="container">
-      <div class="footer-bottom">
-        <div>&copy; 2026 LenovoLegionToolkit-Team. Released under GNU General Public License v3.0. Not affiliated with Lenovo.</div>
-        <div><a href="../">Return to Home</a></div>
-      </div>
+  </main>
+  <footer class="wiki-footer">
+    <div class="wiki-footer-inner">
+      <div>&copy; {new Date().getFullYear()} LenovoLegionToolkit-Team · <a href={repo + '/blob/master/LICENSE'}>GPL-3.0</a> · Independent project. Not affiliated with Lenovo.</div>
+      <div><a href="/">Return to Home</a></div>
     </div>
   </footer>
-
-  <script src="wiki.js"></script>
+  <script src="../wiki.ts"></script>
 </body>
 </html>
