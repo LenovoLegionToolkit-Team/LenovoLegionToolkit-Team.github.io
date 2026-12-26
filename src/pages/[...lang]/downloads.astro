@@ -1,0 +1,100 @@
+---
+import { CodeXml, ShieldCheck, FlaskConical, ArrowUpRight, ArrowRight, Download, ChevronDown } from '@lucide/astro';
+import content from '@edition/pages.json';
+import { base, locales, downloadsPath } from '../../site.mjs';
+import { releasesUrl } from '../../editions/global/github.mjs';
+import SiteHeader from '../../SiteHeader.astro';
+import ThemeInit from '../../ThemeInit.astro';
+import en from '../../i18n/en.json';
+import hans from '../../i18n/zh-hans.json';
+import hant from '../../i18n/zh-hant.json';
+import '@fontsource-variable/inter/index.css';
+import '../../styles/home.css';
+import '../../styles/downloads.css';
+
+export async function getStaticPaths() {
+  // The self-hosted edition serves /downloads/ from Common Updater.
+  if (!content.localizedDownloads) return [];
+  return Object.keys(locales).map(key => ({
+    params: { lang: key === content.defaultLanguage ? undefined : key },
+    props: { key },
+  }));
+}
+
+const { key } = Astro.props;
+const t = { en, 'zh-hans': hans, 'zh-hant': hant }[key]!;
+const labels = t.downloadCenter;
+const lang = locales[key].lang;
+const channels = [['dev', CodeXml], ['stable', ShieldCheck], ['beta', FlaskConical]] as const;
+---
+<!doctype html>
+<html lang={lang} data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{t.downloads} · {content.title}</title>
+  <link rel="icon" href="/assets/logo.png" />
+  <link rel="stylesheet" href="/shared/tokens.css" />
+  <link rel="stylesheet" href="/shared/downloads.css" />
+  <link rel="canonical" href={new URL(downloadsPath(key, content), Astro.site)} />
+  {Object.entries(locales).map(([id, locale]) => <link rel="alternate" hreflang={locale.lang} href={new URL(downloadsPath(id, content), Astro.site)} />)}
+  <ThemeInit />
+</head>
+<body class="downloads">
+  <SiteHeader locale={key} t={t} brand={content.brand} downloads />
+  <main class="wrap" data-count={labels.count} data-notes={labels.notes} data-no-installer={labels.noInstaller} data-unavailable={labels.unavailable}>
+    <div class="downloads-intro">
+      <h1>{t.downloads}</h1>
+      <p>Lenovo Legion Toolkit &nbsp; / &nbsp; Windows 10 / 11 · x64</p>
+    </div>
+    <noscript><a href={releasesUrl}>GitHub Releases ↗</a></noscript>
+    <div class="notice" hidden role="status">
+      <span data-error={labels.error} data-loading={labels.checking}>{labels.checking}</span>
+      <button id="retry" hidden>{labels.retry}</button>
+    </div>
+    <div class="versions">
+      {channels.map(([channel, Icon]) => {
+        const button = labels.get + (key === 'en' ? ' ' : '') + labels[channel];
+        return <section class:list={['panel',{preferred:channel==='stable'}]} data-channel={channel} data-name={labels[channel]}>
+          <div class="title-line">
+            <Icon size={23} stroke-width={1.7} />
+            <h2>{labels[channel]}{key !== 'en' && <small> {en.downloadCenter[channel]}</small>}</h2>
+            {channel === 'stable' && <span class="tag">{labels.recommended}</span>}
+          </div>
+          <p class="hint">{labels[channel+'Hint']}</p>
+          <strong class="number">—</strong>
+          <p class="meta"></p>
+          <button class="install" disabled><Download size={17}/> {button}</button>
+          <div class="extra">
+            <a class="release-link" href={releasesUrl}><span>GitHub Releases</span> <ArrowUpRight size={14}/></a>
+            <details hidden><summary>SHA256 <ChevronDown size={14}/></summary><code></code></details>
+          </div>
+        </section>
+      })}
+    </div>
+    <div class="history-heading" id="history">
+      <h2>{labels.history}</h2>
+      <a href={base(key)+'docs/setup/'}>{labels.guide} <ArrowRight size={16}/></a>
+    </div>
+    <template id="release-template">
+      <details class="history">
+        <summary>
+          <strong></strong>
+          <span class="track"></span>
+          <span class="date"></span>
+          <span class="size"></span>
+          <ChevronDown size={17}/>
+        </summary>
+        <div class="history-links">
+          <a class="release-link">{labels.notes} <ArrowUpRight size={15}/></a>
+          <a class="package-link">{labels.get} <Download size={15}/></a>
+        </div>
+        <code hidden></code>
+      </details>
+    </template>
+    <div id="history-list"></div>
+    <a class="more" href={releasesUrl}>{labels.all} <ArrowUpRight size={17}/></a>
+  </main>
+  <script src="../../editions/global/downloads.ts"></script>
+</body>
+</html>

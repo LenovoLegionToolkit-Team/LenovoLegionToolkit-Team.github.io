@@ -1,0 +1,66 @@
+.downloads {
+  --width: 1130px;
+  --accent-light: color-mix(in srgb, var(--ink) 12%, transparent);
+}
+.downloads [hidden] { display: none; }
+.downloads nav [aria-current], .downloads main a:not(.install):hover, .notice button { color: var(--accent); }
+.downloads main { padding: 56px 0 74px; }
+.downloads-intro { margin-bottom: 34px; }
+.downloads h1 { font-size: clamp(34px, 4vw, 46px); letter-spacing: -.045em; margin-bottom: 12px; }
+.downloads h2 { font-size: 21px; letter-spacing: -.035em; }
+.downloads p, .downloads main summary, .downloads .extra { color: var(--muted); }
+.downloads .versions { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.versions .panel { border: 1px solid var(--line); border-radius: 13px; background-color: var(--surface); }
+.versions .panel.preferred { border-color: color-mix(in srgb, var(--accent) 42%, var(--line)); }
+.versions .title-line, .history-heading, .history-links, .extra, .extra summary, .release-link, .package-link, .history-heading a {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.versions .title-line { min-height: 28px; margin-bottom: 9px; gap: 11px; }
+.title-line svg { color: var(--muted); }
+.preferred .title-line svg { color: var(--accent); }
+.tag { margin-left: auto; font-size: 12px; font-weight: 560; padding: 4px 8px; color: var(--accent); background: var(--accent-light); border-radius: 6px; }
+.hint { font-size: 14px; line-height: 1.5; min-height: 3em; }
+.versions .number { display: block; margin: 19px 0 3px; font-size: 28px; overflow-wrap: anywhere; }
+.meta { min-height: 1.6em; font-size: 13px; font-variant-numeric: tabular-nums; }
+.versions .install { width: 100%; padding: 11px; font-size: 14px; margin-bottom: 18px; }
+.versions .install:disabled { cursor: default; background: var(--lift); color: var(--muted); }
+.versions .install[aria-busy] { cursor: progress; opacity: .72; }
+.install svg { vertical-align: -3px; margin-right: 5px; }
+.versions .extra { flex-wrap: wrap; justify-content: space-between; font-size: 13px; position: relative; }
+.versions .extra details { margin: 0; }
+.versions .extra:has(details[open]) { padding-bottom: 6em; }
+.extra code { position: absolute; top: 2.8em; left: 0; width: 100%; }
+.extra code,.history code { user-select: all; color: var(--muted); font: 12px/1.55 Consolas, monospace; overflow-wrap: anywhere; }
+.extra summary:hover,.history summary:hover strong { color: var(--accent); }
+.history-heading { justify-content: space-between; margin: 48px 0 19px; }
+.history-heading a,.history-links { color: var(--muted); font-size: 14px; }
+.history { border-top: 1px solid var(--line); }
+.history summary strong { color: var(--fg); font-weight: 600; }
+.history summary svg,.extra summary svg { transition: transform .18s; }
+.history[open] summary svg, .extra details[open] svg { transform: rotate(180deg); }
+.history-links { gap: 23px; margin-bottom: 10px; }
+.notice { margin-bottom: 20px; padding: 12px 15px; font-size: 14px; color: var(--muted); background: var(--surface); border-radius: 8px; }
+.notice button { margin-left: 10px; }
+@media(max-width:1050px) {
+  .versions section.panel { padding: 18px; }
+  .downloads .wrap { width: 92%; }
+  .meta { font-size: 12px; }
+}
+@media(max-width:940px) {
+  .downloads .versions { grid-template-columns: 1fr; }
+  .versions .panel.preferred { order: -1; }
+  .downloads main { padding-block: 34px; }
+  .downloads-intro { margin-bottom: 23px; }
+  .hint { min-height: auto; }
+  .versions .number { margin-top: 10px; }
+  .history-heading { margin-top: 32px; }
+}
+@media(max-width:480px) {
+  .downloads-intro p { font-size: 13px; }
+  .history-heading h2 { font-size: 18px; }
+  .history-heading a { font-size: 12px; }
+  .history summary, .history summary span { font-size: 12px; }
+  .history summary { grid-template-columns: 1.15fr .8fr 1fr 18px; }
+}

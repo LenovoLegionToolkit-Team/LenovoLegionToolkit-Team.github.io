@@ -1,0 +1,136 @@
+---
+import SiteHeader from '../SiteHeader.astro';
+import ThemeInit from '../ThemeInit.astro';
+import { Activity, ArrowRight, ArrowUpRight, BatteryCharging, BookOpen, ChevronLeft, ChevronRight, Download, Keyboard, Maximize2, Monitor, Plus, Rocket, Terminal, Workflow, X, Gauge, PackageOpen } from '@lucide/astro';
+import { base, downloadsPath, homePath, locales, repo } from '../site.mjs';
+import content from '@edition/pages.json';
+import en from '../i18n/en.json';
+import hans from '../i18n/zh-hans.json';
+import hant from '../i18n/zh-hant.json';
+import '@fontsource-variable/inter/index.css';
+import '../styles/home.css';
+
+function home(locale: string) {
+  return homePath(locale, content.defaultLanguage);
+}
+export function getStaticPaths() {
+  return Object.keys(locales).map(key => ({
+    params: { lang: homePath(key, content.defaultLanguage).slice(1, -1) || undefined },
+    props: { key },
+  }));
+}
+const { key } = Astro.props;
+const t = { ...{ en, 'zh-hans': hans, 'zh-hant': hant }[key], ...content.translations[key] };
+const releasePage = downloadsPath(key, content);
+const brand = t.brand || content.brand;
+const docs = base(key) + 'docs/';
+const pages = [
+  ['power', Gauge, 1], ['battery', BatteryCharging, 1], ['graphics', Monitor, 1],
+  ['lighting', Keyboard, 1], ['monitoring', Activity, 3], ['actions', Workflow, 2],
+  ['macros', Rocket, 2], ['updates', PackageOpen, 3], ['cli', Terminal, 3]
+] as const;
+const screens = ['Main_DarkMode','Battery','Keyboard_DynamicLighting','Actions','Macro','OSD_BarStyle','Settings_Appearance'];
+const footer = [
+  [t.resources, [[t.requirements, docs+'compatibility/'], [t.compare, docs+'setup/'], [t.reference,'/wiki/'], [t.ecosystem,'/wiki/#ecosystem-repos']]],
+  [t.community, [['GitHub',repo],...content.community,[t.translate,'https://crowdin.com/project/lenovolegiontoolkit-unofficial'],[t.issues,docs+'logs/']]],
+  [t.support, [['Dr. Skinner · GitHub Sponsors','https://github.com/sponsors/Metanome'],['Dr. Skinner · Buy Me a Coffee','https://buymeacoffee.com/metanome'],['Kaguya · Ifdian','https://ifdian.net/a/XKaguya']]]
+] as const;
+---
+<!doctype html>
+<html lang={locales[key].lang} data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{t.title || content.title}</title>
+  <link rel="stylesheet" href="/shared/tokens.css" />
+  <meta name="description" content={t.tagline} />
+  <link rel="icon" href="/assets/logo.png" />
+  <link rel="canonical" href={new URL(home(key), Astro.site)} />
+  {Object.entries(locales).map(([id, locale]) => <link rel="alternate" hreflang={locale.lang} href={new URL(home(id), Astro.site)} />)}
+  <ThemeInit />
+</head>
+<body>
+  <SiteHeader locale={key} t={t} brand={brand} />
+  <main>
+    <section class="hero">
+      <svg class="waves" aria-hidden="true" viewBox="0 0 1600 700" preserveAspectRatio="none">
+        <defs>
+          <linearGradient id="ink" x1="0" x2="1">
+            <stop offset="0" stop-color="#f10032" stop-opacity="0"/>
+            <stop offset=".33" stop-color="#fa002b" stop-opacity=".23"/>
+            <stop offset=".67" stop-color="#ff1636" stop-opacity=".84"/>
+            <stop offset="1" stop-color="#ff1534" stop-opacity=".6"/>
+          </linearGradient>
+        </defs>
+        <g fill="none" stroke="url(#ink)" stroke-width="1.1">
+          {Array.from({length: 64}, (_,i) => <path d={`M -50 ${501+i*4} C 380 ${715+i*4} 565 ${743-i*4} 880 ${524-i*4} S 1250 ${546+i*4} 1670 ${-120+i*8}`}/>)}
+        </g>
+      </svg>
+      <div class="wrap intro">
+        <div class="copy">
+          <h1>Lenovo Legion<br/><span>Toolkit</span></h1>
+          <p>{t.tagline}</p>
+          <div class="cta">
+            <a id="download" class="btn primary" href={releasePage}><Download size={19}/>{t.download}</a>
+            <a class="btn" href={docs}><BookOpen size={18}/>{t.docs}</a>
+          </div>
+          <div class="version">
+            <svg width="14" height="14" fill="currentColor" viewBox="0 0 21 21" aria-hidden="true"><path d="M0 0h10v10H0zm11 0h10v10H11zM0 11h10v10H0zm11 0h10v10H11z"/></svg>
+            Windows 10 / 11 (x64) <span>·</span>
+            <a id="version" href={releasePage} title={t.releases}>{t.latest}</a>
+          </div>
+        </div>
+        <div class="gallery" role="group" aria-label="Lenovo Legion Toolkit">
+          <button id="zoom" aria-label={t.zoom}>
+            <img id="shot" src="/assets/Main_DarkMode.png" alt={t.shots[0]} width="1482" height="914" fetchpriority="high"/>
+            <Maximize2 size={19}/>
+          </button>
+          <div class="controls">
+            <button id="prev" aria-label={t.prev}><ChevronLeft size={18}/></button>
+            <span id="caption" aria-live="polite">{t.shots[0]}</span>
+            <div class="dots">
+              {screens.map((src,i) => <button data-src={'/assets/'+src+'.png'} aria-label={t.shots[i]} title={t.shots[i]} aria-pressed={i===0}/>)}
+            </div>
+            <button id="next" aria-label={t.next}><ChevronRight size={18}/></button>
+          </div>
+        </div>
+      </div>
+      <dialog aria-label={t.zoom}>
+        <button id="close" aria-label={t.close}><X/></button>
+        <img alt="" />
+      </dialog>
+    </section>
+    <section class="wrap block" id="features">
+      <div class="line">
+        <h2>{t.features}</h2>
+        <div class="filters">{t.filters.map((name, i) => <button data-filter={i} aria-pressed={i===0}>{name}</button>)}</div>
+      </div>
+      <div class="cards">
+        {pages.map(([slug,Icon,group],i) => <a class="card" href={docs+slug+'/'} data-group={group}>
+          <Icon class="icon" size={27} stroke-width={1.7}/><ArrowUpRight class="arrow" size={19}/>
+          <h3>{t.topics[i][0]}</h3>
+          <p>{t.topics[i][1]}</p>
+        </a>)}
+      </div>
+    </section>
+    <section class="wrap block split" id="compatibility">
+      <h2>{t.compatibility}</h2>
+      <div><p>{t.models}</p><a class="more" href={docs+'compatibility/'}>{t.requirements} <ArrowRight size={17}/></a></div>
+    </section>
+    <section class="wrap block split" id="faq">
+      <div><h2>{t.questions}</h2><a class="more" href={docs+'faq/'}>{t.allFaq} <ArrowRight size={17}/></a></div>
+      <div>{t.answers.map(([q,a]) => <details name="faq"><summary>{q}<Plus size={20}/></summary><p>{a}</p></details>)}</div>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap">
+      <div class="links">
+        <div><a class="brand" href={home(key)}><img src="/assets/logo.png" alt=""/>{brand}</a><p>{t.credit}</p></div>
+        {footer.map(([title,items],i) => <div id={['comparison','ecosystem','support'][i]}><h3>{title}</h3>{items.map(([label,url]) => <a href={url}>{label}</a>)}</div>)}
+      </div>
+      <div class="line">{content.footer.map(([label,url]) => <a href={url}>{label}</a>)}<span>© {new Date().getFullYear()} LenovoLegionToolkit-Team · <a href={repo+'/blob/master/LICENSE'}>GPL-3.0</a></span>{t.legal}</div>
+    </div>
+  </footer>
+  <script src="../home.ts"></script>
+</body>
+</html>

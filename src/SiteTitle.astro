@@ -1,0 +1,12 @@
+---
+import content from '@edition/pages.json';
+import { homePath } from './site.mjs';
+const key = Astro.locals.starlightRoute.locale || content.defaultLanguage;
+---
+<a class="site-title sl-flex" href={homePath(key, content.defaultLanguage)}>
+  <img src="/assets/logo.png" alt="" width="31" height="32" />
+  <span translate="no">{content.translations[key]?.brand || content.brand}</span>
+</a>
+<style>
+  .site-title { align-items: center; font-weight: 700; text-decoration: none; }
+</style>

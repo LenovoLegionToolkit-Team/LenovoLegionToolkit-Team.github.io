@@ -1,0 +1,124 @@
+{
+  "downloads": "Downloads",
+  "downloadCenter": {
+    "dev": "Dev",
+    "stable": "Stable",
+    "beta": "Beta",
+    "recommended": "Recommended",
+    "devHint": "Early builds from the development branch.",
+    "stableHint": "For everyday use on your laptop.",
+    "betaHint": "Try changes before the next stable release.",
+    "get": "Download",
+    "count": "downloads",
+    "notes": "Release notes",
+    "history": "Version history",
+    "guide": "Installation guide",
+    "all": "All GitHub releases",
+    "unavailable": "No release available",
+    "noInstaller": "Installer unavailable",
+    "error": "Could not load releases. Open GitHub Releases or try again.",
+    "retry": "Retry",
+    "checking": "Checking GitHub for updates…"
+  },
+  "features": "Features",
+  "docs": "Documentation",
+  "faq": "FAQ",
+  "help": "Troubleshooting",
+  "tagline": "Manage power, battery, graphics and lighting on your Lenovo laptop. A free, open-source alternative to Lenovo Vantage.",
+  "download": "Download for Windows",
+  "latest": "Latest release",
+  "menu": "Menu",
+  "theme": "Switch theme",
+  "language": "Language",
+  "prev": "Previous screenshot",
+  "next": "Next screenshot",
+  "zoom": "Enlarge screenshot",
+  "close": "Close",
+  "shots": [
+    "Dashboard",
+    "Battery",
+    "Lighting",
+    "Actions",
+    "Macros",
+    "On-screen display",
+    "Appearance"
+  ],
+  "filters": [
+    "All features",
+    "Hardware",
+    "Automation",
+    "Utilities"
+  ],
+  "topics": [
+    [
+      "Power & fans",
+      "Switch power modes, tune CPU and GPU limits, or set a custom fan curve."
+    ],
+    [
+      "Battery & charging",
+      "Limit charging at your desk and check battery health before a trip."
+    ],
+    [
+      "Graphics & display",
+      "Switch between integrated and discrete graphics, set refresh rates and manage HDR."
+    ],
+    [
+      "Keyboard & lighting",
+      "Adjust the white backlight, four RGB zones or individual Spectrum keys."
+    ],
+    [
+      "Sensors & OSD",
+      "Track temperatures, frame times and fan speeds on the dashboard or in a game."
+    ],
+    [
+      "Actions & triggers",
+      "Change profiles when you unplug, open a game or connect a monitor."
+    ],
+    [
+      "Macros & Smart Keys",
+      "Record keystrokes and assign your Quick Actions to supported Fn shortcuts."
+    ],
+    [
+      "Drivers & updates",
+      "Find Lenovo packages for your model and choose an update channel for Toolkit."
+    ],
+    [
+      "Command line",
+      "Read supported settings or run a saved Quick Action from a script."
+    ]
+  ],
+  "compatibility": "Compatibility",
+  "models": "Legion laptops from Gen 6 to Gen 11 are the main focus. Some controls also work on Gen 5, Legion Go, LOQ, IdeaPad Gaming, Slim and ThinkBook devices. Available settings depend on your model and firmware.",
+  "requirements": "Check requirements",
+  "questions": "Frequently asked questions",
+  "allFaq": "See all questions",
+  "answers": [
+    [
+      "Do I have to uninstall Lenovo Vantage?",
+      "No. Open Settings → Software Control and enable the disable switches for the installed Lenovo apps that conflict with Toolkit. You can reverse each change there."
+    ],
+    [
+      "Does Toolkit need to stay open?",
+      "Actions, macros, power plan syncing and the overlay need Toolkit running. Turn on Autorun and Minimize on Close to keep it in the system tray."
+    ],
+    [
+      "Can I set a different charging limit?",
+      "Conservation Mode uses a limit set by the firmware. Only devices with a separate Charge Threshold control can set custom start and stop percentages."
+    ],
+    [
+      "Why is a control missing on my laptop?",
+      "The available controls depend on firmware, hardware and drivers. Check your exact model and driver requirements before changing any settings."
+    ]
+  ],
+  "support": "Support the maintainers",
+  "credit": "Created by Bartosz Cichecki. Maintained by Dr. Skinner and Kaguya.",
+  "legal": "Independent project. Not affiliated with Lenovo.",
+  "resources": "Resources",
+  "community": "Community",
+  "translate": "Help translate",
+  "reference": "Wiki reference (English)",
+  "releases": "Release notes",
+  "issues": "Report a problem",
+  "compare": "Switching from Vantage",
+  "ecosystem": "Libraries & plugins"
+}

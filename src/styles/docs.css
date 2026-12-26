@@ -1,0 +1,39 @@
+@import '@fontsource-variable/inter/index.css';
+
+:root {
+  --sl-font: 'Inter Variable', 'Segoe UI', system-ui, sans-serif;
+  --sl-color-accent-low: #45131d;
+  --sl-color-accent: var(--ink);
+  --sl-color-accent-high: #ff8996;
+  --sl-color-bg: var(--bg);
+  --sl-color-bg-nav: var(--hero);
+  --sl-color-bg-sidebar: var(--hero);
+  --sl-content-width: 49rem;
+}
+:root[data-theme='light'] {
+  --sl-color-accent-low: #ffe3e6;
+  --sl-color-accent: #cd1330;
+  --sl-color-accent-high: #a00b23;
+  --sl-color-bg: white;
+  --sl-color-bg-nav: #fafafb;
+  --sl-color-bg-sidebar: #fafafb;
+}
+.site-title { color: var(--sl-color-white); letter-spacing: -.04em; gap: .6rem; font-size: 1.18rem; }
+.site-title img { height: 2rem; }
+main h1, main h2 { letter-spacing: -.035em; }
+:lang(zh) main h1, :lang(zh) main h2 { letter-spacing: 0; }
+.sl-markdown-content img { border-radius: 8px; }
+.sl-markdown-content :is(h2,h3) { line-height: 1.35; }
+.sl-markdown-content a { text-underline-offset: .2em; }
+.sl-markdown-content h2 { font-size: 1.52rem; margin-top: 2.3rem; }
+.sl-markdown-content table { display: table; width: 100%; }
+.sl-markdown-content :is(td,th) { padding: .75rem; }
+.sl-markdown-content th { background: var(--sl-color-bg-nav); }
+
+.sl-markdown-content :is(p,li,td) a { color: var(--sl-color-accent-high); }
+.sl-markdown-content p > a:has(img) { cursor: zoom-in; }
+@media(max-width: 640px) {
+  .sl-markdown-content table { display: block; }
+}
+.sl-markdown-content li { margin-block: .45rem; }
+.sidebar-content a[aria-current="page"] { background: var(--sl-color-accent-low); color: var(--sl-color-accent-high); }

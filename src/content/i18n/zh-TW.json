@@ -1,0 +1,12 @@
+{
+  "pagefind.clear_search": "清除",
+  "pagefind.load_more": "顯示更多結果",
+  "pagefind.search_label": "搜尋文件",
+  "pagefind.filters_label": "篩選",
+  "pagefind.zero_results": "找不到「[SEARCH_TERM]」的結果",
+  "pagefind.many_results": "找到 [COUNT] 筆與「[SEARCH_TERM]」相關的結果",
+  "pagefind.alt_search": "找不到「[SEARCH_TERM]」，已顯示「[DIFFERENT_TERM]」的結果",
+  "pagefind.search_suggestion": "找不到「[SEARCH_TERM]」，請嘗試以下關鍵字",
+  "pagefind.searching": "正在搜尋「[SEARCH_TERM]」…",
+  "pagefind.one_result": "找到 [COUNT] 筆與「[SEARCH_TERM]」相關的結果"
+}

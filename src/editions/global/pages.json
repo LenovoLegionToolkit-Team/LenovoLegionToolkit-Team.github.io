@@ -1,0 +1,21 @@
+{
+  "title": "Lenovo Legion Toolkit",
+  "brand": "Legion Toolkit",
+  "defaultLanguage": "en",
+  "releasePage": "/downloads/",
+  "navigation": [
+    {
+      "label": "downloads",
+      "url": "/downloads/"
+    }
+  ],
+  "community": [
+    [
+      "Discord",
+      "https://discord.gg/TB3ER8ZVdt"
+    ]
+  ],
+  "footer": [],
+  "translations": {},
+  "localizedDownloads": true
+}
