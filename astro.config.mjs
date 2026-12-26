@@ -64,7 +64,7 @@ export default defineConfig({
   vite: { resolve: { alias: { '@edition': resolve('./src/editions', edition) } } },
   integrations: [
     starlight({
-      title: 'Legion Toolkit',
+      title: 'Lenovo Legion Toolkit',
       logo: { src: './assets/logo.png' },
       components: { SiteTitle: './src/SiteTitle.astro' },
       favicon: '/assets/logo.png',
